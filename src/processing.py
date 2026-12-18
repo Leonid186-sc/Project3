@@ -1,9 +1,9 @@
-def filter_by_state(my_list_dict: list, state='EXECUTED') -> list:
+def filter_by_state(my_list_dixt: list, state='EXECUTED') -> list:
     """Функция filter_by_state, которая принимает список словарей и опционально значение для ключа state (по умолчанию
     'EXECUTED'). Функция возвращает новый список словарей, содержащий только те словари, у которых ключ state
     соответствует указанному значению."""
 
-    return [dict for dict in my_list_dict if dict.get('state') == state]
+    return [dixt for dixt in my_list_dixt if dixt.get('state') == state]
 
 
 my_list = [
