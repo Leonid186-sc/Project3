@@ -11,13 +11,29 @@
 
 
 
-import random
+#import random
 
-def random_mumber_generator(start, stop):
+#def random_mumber_generator(start, stop):
+#    while True:
+#        yield random.randint(start, stop)
+
+#gen = random_mumber_generator(1, 10)
+#print(next(gen))
+#print(next(gen))
+
+
+
+def sequence_generator(start, formula):
+    num = start
     while True:
-        yield random.randint(start, stop)
+        yield num
+        num = formula(num)
 
-gen = random_mumber_generator(1, 10)
-print(next(gen))
-print(next(gen))
+formula = lambda x: x * 2
 
+gener = sequence_generator(1, formula)
+
+for _ in range(5):
+    print(next(gener))
+    print(next(gener))
+#    print(next(gener))
