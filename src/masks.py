@@ -8,3 +8,4 @@ def get_mask_account(mask_account: str) -> str:
     """маскирует номер счёта в формате **ХХХХ"""
     if len(mask_account) >= 4:
         return f"**{mask_account[-4:]}"
+print(get_mask_account("73654108430135874305"))
