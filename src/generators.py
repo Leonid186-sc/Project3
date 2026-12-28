@@ -84,3 +84,26 @@ def filter_by_currency(transactions, currency):
         if x["operationAmount"]["currency"]["code"] == currency:
             yield x
 print(list(filter_by_currency(transactions, 'USD')))
+
+
+def transaction_descriptions(transactions):
+    for y in transactions:
+        yield y["description"]
+print(list(transaction_descriptions(transactions)))
+
+
+def card_number_generator(start, stop):
+    for number in range(start, stop + 1):
+        numbers = str(number).zfill(16)
+        format_num = f"{numbers[:4]} {numbers[4:8]} {numbers[8:12]} {numbers[12:]}"
+        yield format_num
+        if numbers == "9999999999999999":
+            break
+card_number = card_number_generator(1, 5)
+print(next(card_number))
+print(next(card_number))
+print(next(card_number))
+print(next(card_number))
+print(next(card_number))
+
+
